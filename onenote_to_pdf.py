@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 import clr
 import xml.etree.ElementTree as ET
 
@@ -150,11 +151,13 @@ def convert_section_to_pdfs(onenote, section_file_path, output_dir):
 
 def main():
     # --- CONFIGURATION ---
-    # Path to the folder containing your .one files
-    input_folder = r"C:\Users\scf75\Downloads\OneNote Notes\Test Notebook" 
-    
-    # Path where PDFs will be saved
-    output_base_folder = r"C:\Users\scf75\Downloads\OneNote Notes\Test Notebook\PDFs"
+    # Set this to the folder that contains the .one section files you want to export.
+    # Example: Path(r"C:\\Users\\you\\Documents\\OneNote\\My Notebook")
+    input_folder = Path("path/to/one/sections")
+
+    # Set this to where you want the PDFs to be written. A subfolder per section is created.
+    # Example: Path(r"C:\\Users\\you\\Documents\\OneNote\\Exports")
+    output_base_folder = Path("path/to/output/pdfs")
     # ---------------------
 
     if not os.path.exists(input_folder):
