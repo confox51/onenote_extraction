@@ -151,7 +151,7 @@ def convert_section_to_pdfs(onenote, section_file_path, output_dir):
 def main():
     # --- CONFIGURATION ---
     # Path to the folder containing your .one files
-    input_folder = r"C:\Users\scf75\Downloads\OneNote Notes\Test Notebook\Test Lead Week" 
+    input_folder = r"C:\Users\scf75\Downloads\OneNote Notes\Test Notebook" 
     
     # Path where PDFs will be saved
     output_base_folder = r"C:\Users\scf75\Downloads\OneNote Notes\Test Notebook\PDFs"
