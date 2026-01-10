@@ -15,13 +15,27 @@ I created this because there is no easy way to export each page in a OneNote sec
 - Install deps from this repo root: `uv sync` (or `uv pip install .`)
 
 ### Configure
-Edit the configuration block near the bottom of [onenote_to_pdf.py](onenote_to_pdf.py):
-- Set `input_folder` to the folder containing the .one section files you want to export.
-- Set `output_base_folder` to where you want PDFs written; the script will create a subfolder per section.
+The tool accepts command-line arguments to specify input and output paths:
+- `--input` or `-i`: Path to the folder containing the .one section files you want to export (required)
+- `--output` or `-o`: Path to where you want PDFs written; the script will create a subfolder per section (required)
 
 ### Run
-- Optional preflight: `python check_onenote.py`
-- Export: `python onenote_to_pdf.py`
+- Optional preflight: `uv run python check_onenote.py`
+- Export: `uv run onenote-export --input /path/to/sections --output /path/to/pdfs`
+
+#### Examples
+```bash
+# Windows paths
+uv run onenote-export --input "C:\Users\you\Documents\OneNote\My Notebook" --output "C:\Users\you\Documents\OneNote\Exports"
+
+# Short form with Unix-style paths
+uv run onenote-export -i /path/to/sections -o /path/to/pdfs
+```
+
+You can also run directly with Python if needed:
+```bash
+python onenote_to_pdf.py --input /path/to/sections --output /path/to/pdfs
+```
 
 ### What to expect
 - A `_debug_hierarchy.xml` is written alongside each section’s PDFs so you can inspect the OneNote hierarchy that was parsed.

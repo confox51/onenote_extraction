@@ -1,5 +1,6 @@
 import os
 import sys
+import argparse
 from pathlib import Path
 import clr
 import xml.etree.ElementTree as ET
@@ -150,15 +151,33 @@ def convert_section_to_pdfs(onenote, section_file_path, output_dir):
             print(f"  {indent}Error exporting page {page_name}: {e}")
 
 def main():
-    # --- CONFIGURATION ---
-    # Set this to the folder that contains the .one section files you want to export.
-    # Example: Path(r"C:\\Users\\you\\Documents\\OneNote\\My Notebook")
-    input_folder = Path("path/to/one/sections")
-
-    # Set this to where you want the PDFs to be written. A subfolder per section is created.
-    # Example: Path(r"C:\\Users\\you\\Documents\\OneNote\\Exports")
-    output_base_folder = Path("path/to/output/pdfs")
-    # ---------------------
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(
+        description='Export OneNote sections (.one files) to PDFs',
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog='''
+Examples:
+  %(prog)s --input "C:\\Users\\you\\Documents\\OneNote\\My Notebook" --output "C:\\Users\\you\\Documents\\OneNote\\Exports"
+  %(prog)s -i /path/to/sections -o /path/to/pdfs
+        '''
+    )
+    parser.add_argument(
+        '--input', '-i',
+        type=Path,
+        required=True,
+        help='Path to the folder containing .one section files to export'
+    )
+    parser.add_argument(
+        '--output', '-o',
+        type=Path,
+        required=True,
+        help='Path to the output folder where PDFs will be written (a subfolder per section is created)'
+    )
+    
+    args = parser.parse_args()
+    
+    input_folder = args.input
+    output_base_folder = args.output
 
     if not os.path.exists(input_folder):
         print(f"Input folder not found: {input_folder}")
