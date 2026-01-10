@@ -8,3 +8,6 @@ dependencies = [
     "pythonnet>=3.0.3",
     "pywin32>=311",
 ]
+
+[project.scripts]
+onenote-export = "onenote_to_pdf:main"
